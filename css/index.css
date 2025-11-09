@@ -1,0 +1,605 @@
+/* C:\xampp\htdocs\SmartCodeGen\frontend\css\index.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;900&display=swap');
+
+/* Globális CSS változók (világos mód) */
+:root {
+    --accent-color: #8672FF;
+    --base-color: white;
+    --text-color: #2E2B41;
+    --input-color: #F3F0FF;
+    --dark-purple: #2E2B41;
+    --secondary-color: #f0f0f0;
+    --link-hover-color: var(--text-color);
+    --header-footer-bg: var(--accent-color);
+    --footer-text-color: #ecf0f1;
+    --footer-bottom-color: #bdc3c7;
+    --box-shadow-color: rgba(0,0,0,0.1);
+    --main-bg-gradient: linear-gradient(to bottom right, var(--accent-color), #a090ff);
+    --hero-text-color: white;
+}
+
+/* Sötét mód stílusai */
+body.dark-mode {
+    --accent-color: #a090ff;
+    --base-color: #2e2b41;
+    --text-color: #f0f0f0;
+    --input-color: #44405a;
+    --dark-purple: #1e1b2f;
+    --secondary-color: #3e3b51;
+    --link-hover-color: var(--accent-color);
+    --header-footer-bg: var(--dark-purple);
+    --footer-text-color: #f0f0f0;
+    --footer-bottom-color: #999;
+    --box-shadow-color: rgba(0,0,0,0.3);
+    --main-bg-gradient: linear-gradient(to bottom right, #4a148c, #6a1b9a);
+    --hero-text-color: #f0f0f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12pt;
+    color: var(--text-color);
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--secondary-color);
+    overflow-x: hidden;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+a {
+    text-decoration: none;
+    color: var(--accent-color);
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--link-hover-color);
+    text-decoration: none;
+}
+
+.site-header {
+    background-color: var(--header-footer-bg);
+    padding: 15px 20px;
+    box-shadow: 0 2px 8px var(--box-shadow-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: background-color 0.3s ease;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap; 
+}
+
+.logo {
+    color: var(--base-color);
+    font-size: 1.8rem;
+    font-weight: 900;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.logo:hover {
+    color: var(--secondary-color);
+}
+
+.main-nav {
+    flex: 1 1 auto;
+    display: flex;
+    justify-content: center;
+}
+
+.main-nav .nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 30px;
+    flex-wrap: nowrap;
+}
+
+.main-nav .nav-list li {
+    margin-left: 0;
+}
+
+.main-nav .nav-list li a {
+    color: var(--base-color);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 5px 0;
+    position: relative;
+    transition: color 0.3s ease;
+    white-space: nowrap;
+}
+
+.main-nav .nav-list li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    background-color: var(--base-color);
+    bottom: -5px;
+    left: 0;
+    transition: width 0.3s ease;
+}
+
+.main-nav .nav-list li a:hover::after,
+.main-nav .nav-list li a.active::after {
+    width: 100%;
+}
+
+.main-nav .nav-list li a:hover {
+    color: var(--secondary-color);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--base-color);
+    font-size: 2rem;
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.3s ease;
+}
+
+@media (min-width: 871px) and (max-width: 1050px) {
+    .main-nav .nav-list {
+        gap: 20px; 
+    }
+}
+
+@media (min-width: 769px) and (max-width: 870px) {
+    .main-nav .nav-list {
+        gap: 10px; 
+    }
+    .main-nav .nav-list li a {
+        font-size: 0.95rem; 
+    }
+}
+
+/* === Mobilos nézet === */
+@media (max-width: 768px) {
+    .header-content {
+        justify-content: space-between;
+        flex-wrap: nowrap;
+    }
+    
+    .main-nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        background-color: var(--header-footer-bg);
+        box-shadow: 0 8px 16px var(--box-shadow-color);
+        animation: slideDown 0.3s ease-out forwards;
+        transition: background-color 0.3s ease;
+    }
+    
+    .main-nav.active {
+        display: flex;
+    }
+    
+    .main-nav .nav-list {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 0;
+        gap: 0;
+    }
+    
+    .main-nav .nav-list li {
+        margin: 15px 0;
+    }
+    
+    .main-nav .nav-list li a {
+        font-size: 1.2rem;
+        padding: 10px 0;
+        display: block;
+    }
+    
+    .main-nav .nav-list li a::after {
+        display: none;
+    }
+    
+    .menu-toggle, .theme-toggle {
+        display: block;
+    }
+    
+    @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+}
+
+/* === A CHAT ALKALMAZÁS STÍLUSAI (csak ez a rész) === */
+
+.chat-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 20px auto;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 80vh;
+}
+
+.sidebar {
+    width: 25%;
+    background-color: #f4f4f4;
+    border-right: 1px solid #ddd;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.sidebar h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.conversations-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.conversation-item {
+    padding: 10px;
+    background-color: #e9e9e9;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.conversation-item:hover {
+    background-color: #dcdcdc;
+}
+
+.conversation-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
+}
+
+.delete-conversation-button {
+    background: none;
+    border: none;
+    color: #dc3545;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 5px;
+    transition: color 0.2s ease;
+}
+
+.delete-conversation-button:hover {
+    color: #a71d2a;
+}
+
+.no-conversations-message {
+    font-style: italic;
+    color: #6c757d;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.chat-main-content {
+    width: 75%;
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s ease-in-out;
+}
+
+.chat-box {
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto;
+    border-bottom: 1px solid #ccc;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-input-wrapper {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 10px;
+}
+
+.chat-input {
+    display: flex;
+    padding: 10px;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+.chat-input textarea {
+    flex-grow: 1;
+    padding: 12px 16px;
+    font: inherit;
+    border: 2px solid var(--accent-color);
+    border-radius: 25px;
+    background-color: var(--input-color);
+    resize: none;
+    overflow-y: hidden;
+    min-height: 48px;
+    max-height: 200px;
+}
+
+.chat-input button {
+    width: 48px;
+    height: 48px;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.chat-input button:hover {
+    background-color: var(--dark-purple);
+    transform: scale(1.1);
+}
+
+.new-chat-button {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.new-chat-button:hover {
+    background-color: var(--dark-purple);
+}
+
+.new-chat-button i {
+    font-size: 1rem;
+}
+
+.chat-message {
+    max-width: 90%;
+    margin-bottom: 10px;
+    line-height: 1.5;
+    word-wrap: break-word;
+    border-radius: 20px;
+    padding: 10px 15px;
+}
+
+.user-message {
+    background-color: #007bff;
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 5px;
+}
+
+.ai-text-message {
+    background-color: #e9ecef;
+    color: #333;
+    align-self: flex-start;
+    border-bottom-left-radius: 5px;
+    white-space: pre-wrap;
+}
+
+.typing-indicator {
+    background-color: #e9ecef;
+    align-self: flex-start;
+    border-bottom-left-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.spinner {
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border-left-color: var(--accent-color);
+    animation: spin 1s ease infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.ai-text-message .code-block-container {
+    position: relative;
+    margin-top: 10px;
+    border-radius: 10px;
+    background-color: #2e2b41;
+}
+
+.code-block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    padding: 8px 15px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    font-size: 0.9rem;
+}
+
+.language-label {
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.copy-button {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 5px 8px;
+    border-radius: 5px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.copy-button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.copy-button.copied {
+    color: #28a745;
+}
+
+.ai-text-message pre[class*="language-"] {
+    background-color: #f0f3ff;
+    padding: 15px;
+    border-radius: 0 0 10px 10px;
+    overflow-x: auto;
+    margin-top: 0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-size: 0.95rem;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.05);
+    border: 1px solid #d3daff;
+}
+
+.ai-text-message pre[class*="language-"] code {
+    white-space: pre-wrap;
+}
+
+.feedback-container {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.feedback-button {
+    background: none;
+    border: none;
+    color: #6c757d;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: color 0.2s ease, transform 0.2s ease;
+    padding: 5px;
+    border-radius: 50%;
+}
+
+.feedback-button:hover {
+    color: var(--accent-color);
+    transform: scale(1.1);
+}
+
+.feedback-button.active {
+    color: var(--accent-color);
+}
+
+.feedback-button[data-feedback-type="dislike"].active {
+    color: #dc3545;
+}
+
+/* ** Mobilos módosítások a reszponzivitáshoz (max-width: 768px) ** */
+@media (max-width: 768px) {
+    .chat-container {
+        flex-direction: column;
+        height: 100vh;
+        border: none;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .site-header {
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        padding: 15px 20px;
+    }
+
+    .header-content {
+        justify-content: space-between;
+        padding: 0;
+    }
+
+    .chat-main-content {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh - 60px);
+        margin-top: 60px;
+    }
+
+    .sidebar {
+        width: 183px;
+        height: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1001;
+        transform: translateX(-100%);
+        border-left: 1px solid #ddd;
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5);
+    }
+    
+    .sidebar.show {
+        transform: translateX(0);
+    }
+
+    .menu-toggle, .theme-toggle {
+        display: block;
+    }
+    
+    .chat-box {
+        flex-grow: 1;
+        padding-bottom: 0;
+        overflow-y: auto;
+    }
+
+    .chat-input-wrapper {
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background-color: var(--base-color);
+        box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+        z-index: 999;
+    }
+}
