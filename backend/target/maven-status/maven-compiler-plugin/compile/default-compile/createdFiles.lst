@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 com\smartcodegen\backend\config\SecurityConfig.class
+=======
+>>>>>>> bfcc9bd2603651546fd374123b746473dd163d1b
 com\smartcodegen\backend\service\CodeGenService.class
 com\smartcodegen\backend\ai\AIEngine.class
 com\smartcodegen\backend\ai\generators\JavaScriptCodeGenerator.class
@@ -6,7 +9,11 @@ security\JwtGenerator.class
 security\JwtValidator.class
 com\smartcodegen\backend\ai\generators\JavaCodeGenerator.class
 com\smartcodegen\backend\ai\generators\PythonCodeGenerator.class
+<<<<<<< HEAD
 com\smartcodegen\backend\config\CorsConfig.class
+=======
+com\smartcodegen\backend\security\SecurityConfig.class
+>>>>>>> bfcc9bd2603651546fd374123b746473dd163d1b
 com\smartcodegen\backend\controller\CodeGenController.class
 com\smartcodegen\backend\ai\generators\CodeGenerator.class
 com\smartcodegen\backend\BackendApplication.class

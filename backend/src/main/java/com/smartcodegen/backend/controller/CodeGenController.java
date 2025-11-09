@@ -16,12 +16,16 @@ public class CodeGenController {
 
     @PostMapping("/generate")
     public ResponseEntity<String> generateCode(@RequestBody UserRequest request) {
+<<<<<<< HEAD
         System.out.println("DEBUG: CodeGenController: /api/generate végpont hívva.");
         System.out.println("DEBUG: CodeGenController: Kérés érkezett - prompt: " + request.getPrompt() + ", language: " + request.getLanguage());
 
         String generatedCode = codeGenService.generateCode(request);
 
         System.out.println("DEBUG: CodeGenController: Generált kód: " + generatedCode);
+=======
+        String generatedCode = codeGenService.generateCode(request);
+>>>>>>> bfcc9bd2603651546fd374123b746473dd163d1b
         return ResponseEntity.ok(generatedCode);
     }
 }
